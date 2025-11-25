@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="https://lucide.dev/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AInfinite Innovation Society | 打造 AI 时代的 Future Ready Kids</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"Noto Sans SC"', 'ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            },
+            colors: {
+              brand: {
+                navy: '#002147', // Dark Blue from Logo
+                gold: '#FFC72C', // Vibrant Yellow/Gold from Logo
+                creator: '#ec4899', // Pink
+                maker: '#f59e0b',   // Amber
+                coder: '#3b82f6',   // Blue
+                thinker: '#8b5cf6', // Violet
+                lab: '#10b981',     // Emerald
+                dark: '#0f172a',
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      /* Custom scrollbar for webkit */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #f1f1f1; 
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #cbd5e1; 
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #94a3b8; 
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      
+      /* Print-specific styles for A4 optimization */
+      @media print {
+        @page {
+          size: A4 portrait;
+          margin: 0.8cm;
+        }
+        
+        body {
+          background: white !important;
+          color: black !important;
+          font-size: 9pt;
+          line-height: 1.4;
+        }
+        
+        /* Hide non-essential elements */
+        nav, .print\\:hidden {
+          display: none !important;
+        }
+        
+        /* Ensure proper page breaks */
+        h1, h2, h3, h4, h5, h6 {
+          page-break-after: avoid;
+          page-break-inside: avoid;
+        }
+        
+        /* Cards and sections */
+        .print\\:break-inside-avoid {
+          page-break-inside: avoid;
+          break-inside: avoid;
+        }
+        
+        /* Better text contrast for printing */
+        * {
+          color-adjust: exact !important;
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
+        }
+        
+        /* Improve text readability */
+        p, li, td {
+          font-size: 8pt !important;
+          line-height: 1.3 !important;
+          color: black !important;
+        }
+        
+        h1 {
+          font-size: 16pt !important;
+          font-weight: 900 !important;
+          color: black !important;
+        }
+        
+        h2 {
+          font-size: 10pt !important;
+          font-weight: 800 !important;
+          color: black !important;
+        }
+        
+        h3 {
+          font-size: 8pt !important;
+          font-weight: 700 !important;
+          color: black !important;
+          text-transform: uppercase;
+        }
+        
+        /* Compact spacing for cards */
+        .print\\:compact-card {
+          padding: 0.35cm !important;
+          margin-bottom: 0 !important;
+        }
+        
+        .print\\:compact-header {
+          padding: 0.3cm !important;
+          min-height: auto !important;
+        }
+        
+        .print\\:compact-section {
+          margin-bottom: 0.25cm !important;
+          min-height: auto !important;
+        }
+        
+        .print\\:compact-footer {
+          padding: 0.3cm !important;
+          min-height: auto !important;
+        }
+        
+        /* Table printing */
+        table {
+          page-break-inside: avoid;
+          font-size: 8pt !important;
+        }
+        
+        thead {
+          display: table-header-group;
+        }
+        
+        tr {
+          page-break-inside: avoid;
+        }
+        
+        /* Ensure borders are visible */
+        table, th, td {
+          border-color: #333 !important;
+          padding: 0.2cm !important;
+        }
+        
+        /* Remove shadows for print */
+        * {
+          box-shadow: none !important;
+          text-shadow: none !important;
+        }
+        
+        /* 2-3 Grid layout for cards */
+        .print\\:grid-2-3 {
+          display: grid !important;
+          grid-template-columns: repeat(2, 1fr) !important;
+          gap: 0.4cm !important;
+          margin-bottom: 0.4cm !important;
+        }
+        
+        .print\\:grid-2-3 > :nth-child(3),
+        .print\\:grid-2-3 > :nth-child(4),
+        .print\\:grid-2-3 > :nth-child(5) {
+          grid-column: span 1;
+        }
+        
+        .print\\:grid-2-3 > :nth-child(3) {
+          grid-column: 1 / 2;
+        }
+        
+        /* Alternative: use subgrid approach */
+        .print\\:cards-wrapper {
+          display: flex !important;
+          flex-direction: column !important;
+          gap: 0.4cm !important;
+        }
+        
+        .print\\:row-top {
+          display: grid !important;
+          grid-template-columns: repeat(2, 1fr) !important;
+          gap: 0.4cm !important;
+        }
+        
+        .print\\:row-bottom {
+          display: grid !important;
+          grid-template-columns: repeat(3, 1fr) !important;
+          gap: 0.4cm !important;
+        }
+        
+        /* Improve bullet points */
+        ul {
+          list-style-position: outside;
+          margin-left: 0.5em;
+          padding-left: 0 !important;
+        }
+        
+        li {
+          margin-bottom: 0.1cm !important;
+          font-size: 7.5pt !important;
+        }
+        
+        /* Compact print header */
+        .print\\:compact-print-header {
+          padding: 0.3cm 0 !important;
+          margin-bottom: 0.35cm !important;
+        }
+        
+        .print\\:compact-print-header h1 {
+          font-size: 14pt !important;
+          margin-bottom: 0.1cm !important;
+        }
+        
+        .print\\:compact-print-header h2 {
+          font-size: 11pt !important;
+          margin-bottom: 0.1cm !important;
+        }
+        
+        .print\\:compact-print-header p {
+          font-size: 8pt !important;
+        }
+      }
+    </style>
+
+<link rel="stylesheet" href="/index.css">
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.554.0"
+  }
+}
+</script>
+  <script type="module" crossorigin src="/assets/index-f5vOkSOv.js"></script>
+</head>
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-brand-gold selection:text-brand-navy">
+    <div id="root"></div>
+</body>
+</html>
